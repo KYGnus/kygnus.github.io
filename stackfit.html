@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>KYGnus HardwareCheck & StackFit - Hardware Diagnostics & Laptop Recommendation</title>
+  <meta name="description" content="KYGnus HardwareCheck & StackFit: Python/Flask-based hardware assessment, fault detection, laptop recommendation engine, and remote diagnostics platform for Linux and Windows systems.">
+  <meta name="keywords" content="hardware diagnostics, laptop recommendation, remote diagnostics, flask, python, hardwarecheck, stackfit, linux, windows, ssh, smart, pdf report">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    .feature-icon {
+      font-size: 1.5rem;
+      margin-right: 10px;
+      color: #2b6cb0;
+    }
+    .tech-badge {
+      margin-right: 5px;
+      margin-bottom: 5px;
+      background-color: #2b6cb0 !important;
+    }
+    .code-block {
+      background-color: #1e3a5f;
+      border-left: 4px solid #2b6cb0;
+      padding: 15px;
+      font-family: monospace;
+      overflow-x: auto;
+      margin: 15px 0;
+      color: #e2e8f0;
+      border-radius: 4px;
+    }
+    .code-block code {
+      color: #e2e8f0;
+    }
+    .status-badge {
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+    .status-pass { background-color: #28a745; color: white; }
+    .status-warning { background-color: #ffc107; color: #212529; }
+    .status-fail { background-color: #dc3545; color: white; }
+    .status-unknown { background-color: #6c757d; color: white; }
+    .table-sm td, .table-sm th {
+      padding: 0.35rem;
+      vertical-align: middle;
+    }
+    .route-table code {
+      background-color: #f1f3f5;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 0.85rem;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2b6cb0 100%);
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    .collab-note {
+      font-size: 0.9rem;
+      color: #6c757d;
+      border-top: 1px solid #dee2e6;
+      padding-top: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body class="portfolio-details-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <h1 class="sitename" style="color:#2b6cb0;">KYGnus</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="products-main.html" class="active">Products</a></li>
+          <li><a href="IT-services.html">IT Services</a></li>
+          <li><a href="https://kygnus.de">Repositories</a></li>
+          <li><a href="Laptops.html">workstation</a></li>
+              <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1>KYGnus HardwareCheck & StackFit</h1>
+              <p class="mb-0">Hardware Diagnostics, Fault Detection, Laptop Recommendation & Remote System Assessment Platform</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Portfolio Details Section -->
+    <section id="portfolio-details" class="portfolio-details section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-8">
+            <div class="portfolio-details-slider swiper init-swiper">
+
+              <script type="application/json" class="swiper-config">
+                {
+                  "loop": true,
+                  "speed": 600,
+                  "autoplay": {
+                    "delay": 5000
+                  },
+                  "slidesPerView": "auto",
+                  "pagination": {
+                    "el": ".swiper-pagination",
+                    "type": "bullets",
+                    "clickable": true
+                  }
+                }
+              </script>
+
+              <div class="swiper-wrapper align-items-center">
+                <div class="swiper-slide">
+                  <img src="./images/stackfit.png" alt="HardwareCheck Dashboard">
+                </div>
+                <div class="swiper-slide">
+                  <img src="./images/stackfit-platforms.png" alt="StackFit Laptop Recommendations">
+                </div>
+                <div class="swiper-slide">
+                  <img src="./images/stackfit-softwares.png" alt="Hardware Diagnostics">
+                </div>
+                <div class="swiper-slide">
+                  <img src="./images/stackfit-upload.png" alt="Remote Diagnostics Progress">
+                </div>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+            
+            <div class="mt-4" data-aos="fade-up" data-aos-delay="200">
+              <h3>Project Overview</h3>
+              <p>KYGnus HardwareCheck &amp; StackFit is a Python-based hardware assessment and system recommendation platform designed to evaluate computer hardware, identify potential hardware issues, recommend suitable laptops for software workloads, and perform remote diagnostics on Linux and Windows systems.</p>
+              <p>The application combines hardware monitoring, automated diagnostic procedures, software requirement analysis, inventory management, and PDF report generation in a unified Flask web interface.</p>
+              <p>Developed for hardware technicians, IT administrators, Linux service providers, refurbishing businesses, and organizations involved in computer lifecycle management.</p>
+
+              <h4 class="mt-4">Main Features</h4>
+
+              <div class="feature-item d-flex mt-3">
+                <div>
+                  <i class="bi bi-cpu feature-icon"></i>
+                </div>
+                <div>
+                  <h5>Hardware Diagnostics</h5>
+                  <p>Perform automated hardware diagnostics on the local Linux machine, evaluating CPU, RAM, storage (SMART health), GPU, thermal sensors, battery, network, and motherboard. Results are returned in structured JSON format.</p>
+                </div>
+              </div>
+
+              <div class="feature-item d-flex mt-3">
+                <div>
+                  <i class="bi bi-clipboard-check feature-icon"></i>
+                </div>
+                <div>
+                  <h5>Automated Hardware Assessment</h5>
+                  <p>Combines individual hardware tests into a comprehensive system assessment with overall statuses: <span class="status-badge status-pass">PASS</span> <span class="status-badge status-warning">WARNING</span> <span class="status-badge status-fail">FAIL</span> <span class="status-badge status-unknown">UNKNOWN</span></p>
+                </div>
+              </div>
+
+              <div class="feature-item d-flex mt-3">
+                <div>
+                  <i class="bi bi-thermometer-half feature-icon"></i>
+                </div>
+                <div>
+                  <h5>Hardware Stress Testing</h5>
+                  <p>Supports controlled stress testing through <code>stress-ng</code> for CPU, virtual memory, and I/O. Default diagnostic stress-test duration: 30 seconds. Generates additional system load and heat — run only with authorization and thermal monitoring.</p>
+                </div>
+              </div>
+
+              <div class="feature-item d-flex mt-3">
+                <div>
+                  <i class="bi bi-laptop feature-icon"></i>
+                </div>
+                <div>
+                  <h5>Laptop Recommendation Engine (StackFit)</h5>
+                  <p>Evaluates laptop inventory against hardware requirements of selected software applications. Supports Windows and Linux OS selection, individual application or category browsing, and ranks matching laptops with compatibility scores.</p>
+                  <p><strong>Scoring weights:</strong> CPU 30 · RAM 30 · Storage 25 · GPU 15 (total 100). Additional points awarded for meeting recommended specs and exceeding minimum requirements. Default recommendation limit: 15 laptops, max 2 per brand initially.</p>
+                </div>
+              </div>
+
+              <div class="feature-item d-flex mt-3">
+                <div>
+                  <i class="bi bi-box-seam feature-icon"></i>
+                </div>
+                <div>
+                  <h5>Laptop Inventory Management</h5>
+                  <p>Import laptop inventory via CSV (16 MB limit). Required columns: <code>Brand, Name, Processor_Name, RAM, SSD, HDD, GPU</code>. Optional: <code>Display, Ghz, RAM_TYPE, Battery_Life</code>. Includes validation, parsing, per-session storage, and listing.</p>
+                </div>
+              </div>
+
+              <div class="feature-item d-flex mt-3">
+                <div>
+                  <i class="bi bi-shield-lock feature-icon"></i>
+                </div>
+                <div>
+                  <h5>Remote Hardware Diagnostics</h5>
+                  <p>Supports remote hardware assessment over SSH for Linux (via Paramiko) and Windows (via <code>mswindows_remote_check</code> module). Collects OS/kernel, CPU, memory, storage, GPU, thermal, battery, network, and motherboard info without physical access.</p>
+                </div>
+              </div>
+
+              <div class="feature-item d-flex mt-3">
+                <div>
+                  <i class="bi bi-arrow-repeat feature-icon"></i>
+                </div>
+                <div>
+                  <h5>Remote Diagnostic Progress Streaming</h5>
+                  <p>Uses Server-Sent Events (SSE) to communicate real-time progress: connection status, task execution, command output previews, completion, and errors. Runs in a background thread for a responsive web interface.</p>
+                </div>
+              </div>
+
+              <div class="feature-item d-flex mt-3">
+                <div>
+                  <i class="bi bi-file-earmark-pdf feature-icon"></i>
+                </div>
+                <div>
+                  <h5>PDF Hardware Reports</h5>
+                  <p>Generates professional PDF reports via the <code>hardware_pdf.py</code> module, including system identification, diagnostic results, component status, warnings, customer info, serial number, technician info, and notes. Ideal for refurbished inspections, service records, and acceptance procedures.</p>
+                </div>
+              </div>
+
+              <div class="feature-item d-flex mt-3">
+                <div>
+                  <i class="bi bi-ubuntu feature-icon"></i>
+                </div>
+                <div>
+                  <h5>Ubuntu Hardware Certification &amp; Software Availability</h5>
+                  <p>Integrates with the Ubuntu Certification API to check if a hardware model appears in the Ubuntu desktop certification catalog. Also includes package availability checks for APT (Ubuntu/Debian) and DNF (Fedora) repositories.</p>
+                </div>
+              </div>
+
+              <h4 class="mt-4">Architecture</h4>
+              <div class="code-block">
+<pre><code>KYGnus HardwareCheck &amp; StackFit
+│
+├── app.py                  Flask app, recommendation engine, inventory,
+│                           diagnostics, remote diagnostics, SSE, PDF endpoints
+├── config.py               Application configuration
+├── Softwares.py            Software hardware requirements
+├── hardware_pdf.py         PDF report generation
+├── mswindows_remote_check.py Windows remote diagnostics
+├── templates/              home, categories, softwares, recommendations,
+│                           upload, laptops, about, contact, hardware_dashboard,
+│                           hardware_report, hardware_report_print
+└── static/                 css, js, images</code></pre>
+              </div>
+
+              <h4 class="mt-4">Key API Routes</h4>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered route-table">
+                  <thead class="table-light">
+                    <tr><th>Route</th><th>Method</th><th>Description</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>/</code></td><td>GET</td><td>Main landing page</td></tr>
+                    <tr><td><code>/home</code></td><td>GET/POST</td><td>Operating system selection</td></tr>
+                    <tr><td><code>/upload</code></td><td>GET/POST</td><td>Upload laptop inventory (CSV)</td></tr>
+                    <tr><td><code>/recommend-laptops</code></td><td>POST</td><td>Generate laptop recommendations</td></tr>
+                    <tr><td><code>/hardware/automatic</code></td><td>GET</td><td>Run complete diagnostics</td></tr>
+                    <tr><td><code>/hardware/report/pdf</code></td><td>GET</td><td>Generate PDF report</td></tr>
+                    <tr><td><code>/api/remote-diagnostics</code></td><td>POST</td><td>Start remote diagnostics</td></tr>
+                    <tr><td><code>/api/remote-diagnostics/stream</code></td><td>GET</td><td>Receive diagnostic progress (SSE)</td></tr>
+                    <tr><td><code>/api/remote-diagnostics/last/pdf</code></td><td>GET</td><td>Generate remote PDF report</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4 class="mt-4">Remote Diagnostics API Example</h4>
+              <div class="code-block">
+<pre><code>POST /api/remote-diagnostics
+Content-Type: application/json
+
+{
+    "ip": "192.168.1.50",
+    "user": "administrator",
+    "port": 22,
+    "password": "YOUR_PASSWORD",
+    "os_type": "linux"
+}
+
+Response:
+{
+    "status": "started",
+    "os_type": "linux",
+    "target": "administrator@192.168.1.50:22"
+}</code></pre>
+              </div>
+              <p>SSH key authentication is also supported via <code>"key_path": "/path/to/private_key"</code>. Monitor progress at <code>GET /api/remote-diagnostics/stream</code> (Server-Sent Events).</p>
+
+              <h4 class="mt-4">Installation &amp; Dependencies</h4>
+              <div class="code-block">
+<pre><code># Clone repository
+git clone https://github.com/KYGnus/REPOSITORY.git
+cd REPOSITORY
+
+# Create and activate virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# Install Python dependencies
+pip install --upgrade pip
+pip install Flask pandas psutil requests paramiko Werkzeug
+
+# Install Linux system utilities (Debian/Ubuntu)
+sudo apt install -y pciutils usbutils util-linux smartmontools \
+    lm-sensors stress-ng iproute2 procps python3 python3-pip python3-venv
+
+# Run the application
+python app.py
+# Default: http://127.0.0.1:5005</code></pre>
+              </div>
+
+              <div class="highlight-box" data-aos="fade-up" data-aos-delay="300">
+                <h5>🔒 Security Considerations</h5>
+                <p>This application executes local system diagnostic commands and connects to remote computers via SSH. For production: never expose the Flask development server directly, use Gunicorn behind an HTTPS reverse proxy, prefer SSH keys over passwords, replace <code>AutoAddPolicy</code> with host-key verification, restrict stress-testing endpoints, protect diagnostic reports, use secure session cookies and a production secret key, and implement authentication, authorization, and rate limiting before multi-user exposure. The current config uses <code>debug=True</code> — disable it in production.</p>
+              </div>
+
+              <h4 class="mt-4">Intended Use Cases</h4>
+              <ul>
+                <li>Laptop refurbishment and resale businesses</li>
+                <li>Hardware inspection and certification workflows</li>
+                <li>Linux hardware compatibility assessment</li>
+                <li>IT service providers and system administrators</li>
+                <li>Computer repair technicians</li>
+                <li>Enterprise hardware inventory management</li>
+                <li>Remote computer diagnostics</li>
+                <li>Hardware lifecycle assessment</li>
+                <li>Software-to-hardware compatibility recommendations</li>
+              </ul>
+              <p>The platform helps organizations assess existing hardware before replacing it, supporting informed refurbishment and hardware reuse decisions.</p>
+
+              <h4 class="mt-4">Project Philosophy</h4>
+              <p>KYGnus develops Linux-oriented software and hardware management solutions focused on system optimization, hardware lifecycle extension, and practical IT infrastructure. HardwareCheck &amp; StackFit combines hardware diagnostics with software requirement analysis to help technicians and organizations make better decisions about computer hardware. The objective is not simply to identify hardware specifications, but to understand system condition, evaluate suitability for workloads, and support informed hardware reuse.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+              <h3>Project Information</h3>
+              <ul>
+                <li><strong>Product</strong>: KYGnus HardwareCheck &amp; StackFit</li>
+                <li><strong>Developer</strong>: KYGnus</li>
+                <li><strong>Maintainer</strong>: KYGnus</li>
+                <li><strong>Collaboration</strong>: Elco Trading</li>
+                <li><strong>Contact</strong>: <a href="mailto:kygnus.co@proton.me">kygnus.co@proton.me</a></li>
+                <li><strong>Framework</strong>: Python / Flask</li>
+                <li><strong>Architecture</strong>: Web-based application</li>
+                <li><strong>Diagnostic Protocol</strong>: SSH</li>
+                <li><strong>Report Format</strong>: PDF / JSON</li>
+                <li><strong>Remote Systems</strong>: Linux and Windows</li>
+                <li><strong>Category</strong>: Hardware Diagnostics / System Assessment / Recommendation</li>
+                <li><strong>Technologies</strong>:
+                  <div class="mt-2">
+                    <span class="badge tech-badge">Python</span>
+                    <span class="badge tech-badge">Flask</span>
+                    <span class="badge tech-badge">Paramiko</span>
+                    <span class="badge tech-badge">psutil</span>
+                    <span class="badge tech-badge">pandas</span>
+                    <span class="badge tech-badge">SSE</span>
+                    <span class="badge tech-badge">SMART</span>
+                    <span class="badge tech-badge">stress-ng</span>
+                    <span class="badge tech-badge">PDF</span>
+                  </div>
+                </li>
+                <li><strong>Project Date</strong>: 2025</li>
+                <li><strong>Project URL</strong>: <a href="https://github.com/KYGnus/REPOSITORY" target="_blank">GitHub Repository</a></li>
+              </ul>
+            </div>
+            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+              <h3>Technical Details</h3>
+              <p>HardwareCheck &amp; StackFit is a Flask web application organized into modular components: the main app (recommendation engine, inventory, diagnostics, remote diagnostics, SSE streaming, PDF endpoints), configuration, software requirements, PDF generation, and Windows remote diagnostic modules.</p>
+
+              <h4 class="mt-3">Python Dependencies</h4>
+              <ul>
+                <li>Flask</li>
+                <li>pandas</li>
+                <li>psutil</li>
+                <li>requests</li>
+                <li>paramiko</li>
+                <li>Werkzeug</li>
+              </ul>
+
+              <h4 class="mt-3">Linux System Utilities</h4>
+              <ul>
+                <li>pciutils, usbutils, util-linux</li>
+                <li>smartmontools (SMART diagnostics)</li>
+                <li>lm-sensors (thermal)</li>
+                <li>stress-ng (stress testing)</li>
+                <li>iproute2, procps</li>
+              </ul>
+
+              <h4 class="mt-3">Report &amp; Diagnostic Capabilities</h4>
+              <ul>
+                <li>Local hardware diagnostics (CPU, RAM, storage, GPU, thermal, battery, network, motherboard)</li>
+                <li>Automated overall PASS / WARNING / FAIL / UNKNOWN assessment</li>
+                <li>Remote diagnostics over SSH (Linux &amp; Windows)</li>
+                <li>Real-time progress via Server-Sent Events</li>
+                <li>PDF &amp; JSON report generation</li>
+                <li>Ubuntu Certification API integration</li>
+                <li>APT / DNF package availability checks</li>
+              </ul>
+
+              <div class="collab-note">
+                Developed and Maintained by KYGnus<br>
+                In collaboration with Elco Trading<br>
+                <em>KYGnus — Koosha Yeganeh GNU/Linux Softwares</em>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Details Section -->
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <h3 class="sitename">KYGnus</h3>
+      <p>Open Source Solutions &amp; IT Infrastructure Development</p>
+      <div class="social-links d-flex justify-content-center">
+        <a href="https://github.com/KYGnus" target="_blank"><i class="bi bi-github"></i></a>
+        <a href="https://t.me/KYGnus" target="_blank"><i class="bi bi-telegram"></i></a>
+        <a href="https://www.instagram.com/kygnus.co" target="_blank"><i class="bi bi-instagram"></i></a>
+        <a href="mailto:kygnus.co@proton.me"><i class="bi bi-envelope"></i></a>
+      </div>
+      <div class="container">
+        <div class="copyright">
+          <span>Copyright</span> <strong class="px-1 sitename">KYGnus</strong> <span>All Rights Reserved</span>
+        </div>
+        <div class="credits">
+          Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

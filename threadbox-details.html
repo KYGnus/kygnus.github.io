@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>threadbox - Details</title>
+  <meta name="description" content="threadbox - Advanced Malware Detection & Network Security Platform by KYGnus. Multi-engine malware analysis, PCAP analysis, Android APK analysis, and remote ClamAV deployment.">
+  <meta name="keywords" content="threadbox, malware analysis, ClamAV, YARA, Maldet, PCAP, APK analysis, cybersecurity, KYGnus">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Personal
+  * Template URL: https://bootstrapmade.com/personal-free-resume-bootstrap-template/
+  * Updated: Mar 05 2025 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+
+  <style>
+    /* ===== threadbox Architecture Diagram ===== */
+    .arch-grid {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      background: #fff;
+    }
+
+    .arch-row {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid #eef0f2;
+    }
+
+    .arch-row:last-child {
+      border-bottom: none;
+    }
+
+    .arch-row-label {
+      flex: 0 0 200px;
+      padding: 18px 16px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .arch-row-label i {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .arch-row-label span {
+      font-size: 0.95rem;
+    }
+
+    .arch-row-label small {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .label-interface     { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+    .label-auth          { background: linear-gradient(135deg, #232526, #414345); }
+    .label-modules       { background: linear-gradient(135deg, #0d6efd, #4a90e2); }
+    .label-orchestration { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .label-engines       { background: linear-gradient(135deg, #11998e, #38ef7d); }
+
+    .arch-row-content {
+      flex: 1;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #fafbfc;
+    }
+
+    .arch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .arch-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .pill-light  { background: #e9ecef; color: #495057; }
+    .pill-blue   { background: #cfe2ff; color: #084298; }
+    .pill-green  { background: #d1e7dd; color: #0f5132; }
+    .pill-yellow { background: #fff3cd; color: #664d03; }
+    .pill-red    { background: #f8d7da; color: #842029; }
+    .pill-purple { background: #e2d9f3; color: #4a2a8a; }
+    .pill-cyan   { background: #cff4fc; color: #055160; }
+
+    @media (max-width: 768px) {
+      .arch-row { flex-direction: column; }
+      .arch-row-label { flex: 0 0 auto; }
+    }
+  </style>
+</head>
+
+<body class="portfolio-details-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename" style="color:red;">KYGnus</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="products-main.html">Products</a></li>
+          <li><a href="IT-services.html">IT Services</a></li>
+          <li><a href="https://kygnus.de">Repositories</a></li>
+          <li><a href="Laptops.html">workstation</a></li>
+              <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title" data-aos="fade">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1>More About threadbox</h1>
+              <p class="mb-0">Advanced Malware Detection &amp; Network Security Platform.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products-main.html">Products</a></li>
+            <li class="current">threadbox Details</li>
+          </ol>
+        </div>
+      </nav>
+    </div><!-- End Page Title -->
+
+    <!-- Portfolio Details Section -->
+    <section id="portfolio-details" class="portfolio-details section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-8">
+            <div class="portfolio-details-slider swiper init-swiper">
+
+              <script type="application/json" class="swiper-config">
+                {
+                  "loop": true,
+                  "speed": 600,
+                  "autoplay": {
+                    "delay": 5000
+                  },
+                  "slidesPerView": "auto",
+                  "pagination": {
+                    "el": ".swiper-pagination",
+                    "type": "bullets",
+                    "clickable": true
+                  }
+                }
+              </script>
+
+              <div class="swiper-wrapper align-items-center">
+                <div class="swiper-slide">
+                  <img src="./images/threadbox-dash.png" alt="threadbox Login">
+                </div>
+                <div class="swiper-slide">
+                  <img src="./images/threadbox2.png" alt="threadbox Dashboard">
+                </div>
+                <div class="swiper-slide">
+                  <img src="./images/threadbox3.png" alt="IOC Analyzer">
+                </div>
+                <div class="swiper-slide">
+                  <img src="./images/threadbox4.png" alt="Peeper - PE Analysis">
+                </div>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+
+            <div class="portfolio-description mt-4" data-aos="fade-up" data-aos-delay="200">
+              <h2>About threadbox</h2>
+              <p>
+                threadbox is a comprehensive, enterprise-grade security platform that combines multiple
+                malware detection engines, network traffic analysis, and threat intelligence capabilities
+                into a unified web interface. Built for security professionals, SOC analysts, and system
+                administrators.
+              </p>
+
+              <h3 class="mt-4">Key Features</h3>
+              <ul class="list-disc pl-5 mb-4 text-gray-700">
+                <li><strong>🔬 Multi-Engine Malware Analysis:</strong> ClamAV (signature-based), YARA (pattern matching), Maldet (heuristic), and AI/ML (behavioral) engines analyze all files, archives, PE, ELF, APK, and documents.</li>
+                <li><strong>📡 Network Security:</strong> Deep PCAP packet inspection, protocol analysis, anomaly detection, port-scanning identification, DNS tunneling detection, and visualizations.</li>
+                <li><strong>📱 Mobile Security:</strong> Android APK analysis with permission auditing, API call extraction, and the transformer-based <em>NyerAndroidMalware</em> model (~94% accuracy).</li>
+                <li><strong>🖥️ Remote Deployment:</strong> SSH-based automated ClamAV installation across Windows/Linux, mass multi-host deployment, and remote signature database synchronization.</li>
+                <li><strong>🔍 Advanced Analysis:</strong> Control Flow analysis (obfuscation detection), PE analysis (sections, imports/exports, resources), and IOC scanning (hash, domain, IP blacklisting).</li>
+                <li><strong>📊 Comprehensive Reporting:</strong> JSON export capabilities, real-time visualization, threat scoring system, and detailed forensic evidence.</li>
+                <li><strong>🔐 Secure Access:</strong> Login-authenticated dashboard powered by Flask-Login.</li>
+                <li><strong>🧰 Interface:</strong> Hybrid CLI/GUI powered by Flask + Jinja2.</li>
+                <li><strong>📦 Real-Time Logs:</strong> Multi-threaded with Server-Sent Events (SSE).</li>
+                <li><strong>🖥️ Cross-Platform:</strong> Supports Linux and Windows servers.</li>
+              </ul>
+
+              <!-- ===== System Architecture (Beautiful Card Table) ===== -->
+              <h3 class="mt-4">System Architecture</h3>
+
+              <div class="architecture-diagram mt-4 mb-4" data-aos="fade-up" data-aos-delay="150">
+                <div class="arch-grid">
+                  <!-- Interface Layer -->
+                  <div class="arch-row">
+                    <div class="arch-row-label label-interface">
+                      <i class="bi bi-window-stack"></i>
+                      <span>Web Interface</span>
+                      <small>Flask</small>
+                    </div>
+                    <div class="arch-row-content">
+                      <span class="arch-pill pill-light"><i class="bi bi-window"></i> Dashboard</span>
+                      <span class="arch-pill pill-light"><i class="bi bi-code-slash"></i> Jinja2 Templates</span>
+                    </div>
+                  </div>
+
+                  <!-- Authentication Layer -->
+                  <div class="arch-row">
+                    <div class="arch-row-label label-auth">
+                      <i class="bi bi-shield-lock"></i>
+                      <span>Authentication</span>
+                      <small>Flask-Login</small>
+                    </div>
+                    <div class="arch-row-content">
+                      <span class="arch-pill pill-light"><i class="bi bi-key"></i> Session Management</span>
+                    </div>
+                  </div>
+
+                  <!-- Analysis Modules -->
+                  <div class="arch-row">
+                    <div class="arch-row-label label-modules">
+                      <i class="bi bi-grid-3x3-gap"></i>
+                      <span>Analysis Modules</span>
+                      <small>5 Modules</small>
+                    </div>
+                    <div class="arch-row-content">
+                      <span class="arch-pill pill-blue"><i class="bi bi-file-earmark-binary"></i> File Scanner</span>
+                      <span class="arch-pill pill-green"><i class="bi bi-diagram-2"></i> PCAP Analyzer</span>
+                      <span class="arch-pill pill-green"><i class="bi bi-android2"></i> APK Analyzer</span>
+                      <span class="arch-pill pill-yellow"><i class="bi bi-bezier2"></i> CFG Analyzer</span>
+                      <span class="arch-pill pill-red"><i class="bi bi-cloud-arrow-down"></i> Remote Deployer</span>
+                    </div>
+                  </div>
+
+                  <!-- Orchestration -->
+                  <div class="arch-row">
+                    <div class="arch-row-label label-orchestration">
+                      <i class="bi bi-gear-wide-connected"></i>
+                      <span>Orchestration</span>
+                      <small>Task Manager</small>
+                    </div>
+                    <div class="arch-row-content">
+                      <span class="arch-pill pill-purple"><i class="bi bi-cpu"></i> Multi-threaded Execution</span>
+                    </div>
+                  </div>
+
+                  <!-- Detection Engines -->
+                  <div class="arch-row">
+                    <div class="arch-row-label label-engines">
+                      <i class="bi bi-shield-check"></i>
+                      <span>Detection Engines</span>
+                      <small>5 Engines</small>
+                    </div>
+                    <div class="arch-row-content">
+                      <span class="arch-pill pill-blue"><i class="bi bi-virus"></i> ClamAV</span>
+                      <span class="arch-pill pill-red"><i class="bi bi-braces"></i> YARA</span>
+                      <span class="arch-pill pill-green"><i class="bi bi-search"></i> Maldet</span>
+                      <span class="arch-pill pill-yellow"><i class="bi bi-cpu"></i> AI/ML</span>
+                      <span class="arch-pill pill-cyan"><i class="bi bi-database"></i> IOC DB</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- ===== /System Architecture ===== -->
+
+              <h3 class="mt-4">Modules</h3>
+              <ul class="list-disc pl-5 mb-4 text-gray-700">
+                <li><strong>File Scanner</strong> &mdash; ClamAV + YARA + Maldet + IOC hashing + entropy analysis.</li>
+                <li><strong>PCAP Analyzer</strong> &mdash; Protocol distribution (TCP/UDP/ICMP/HTTP/DNS), top talkers, anomaly detection, security indicators.</li>
+                <li><strong>Android APK Analyzer</strong> &mdash; Permissions, API calls, intent filters, activities/services, and ML risk scoring.</li>
+                <li><strong>Remote Deployment</strong> &mdash; Ubuntu/Debian/CentOS/Fedora and Windows 10/11/Server 2016+ via SSH.</li>
+                <li><strong>Control Flow Analysis</strong> &mdash; Opaque predicates, dispatcher-based obfuscation, flow flattening, dead code insertion.</li>
+              </ul>
+
+              <p class="text-gray-500 italic">
+                Open-source project available on
+                <a href="https://github.com/KYGnus/threadbox" class="text-blue-600 hover:underline">GitHub</a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+              <h3>Project information</h3>
+              <ul>
+                <li><strong>Category</strong>: Cybersecurity / Malware Analysis</li>
+                <li><strong>Technologies</strong>: Python, Flask, YARA, ClamAV, Maldet, Docker, JavaScript, AI/ML</li>
+                <li><strong>Client</strong>: Open Source Project</li>
+                <li><strong>License</strong>: MIT</li>
+                <li><strong>Project date</strong>: Ongoing</li>
+                <li><strong>Project URL</strong>: <a href="https://github.com/KYGnus/threadbox">GitHub Repository</a></li>
+                <li><strong>Version</strong>: <span class="badge bg-secondary">Latest</span></li>
+                <li><strong>Stars</strong>: 0 &nbsp;|&nbsp; <strong>Forks</strong>: 0</li>
+              </ul>
+            </div>
+
+            <div class="portfolio-demo mt-4" data-aos="fade-up" data-aos-delay="250">
+              <h3>Get threadbox</h3>
+              <div class="d-flex flex-column gap-2">
+                <a href="https://github.com/KYGnus/threadbox" class="btn btn-outline-primary w-100">View Repository</a>
+                <a href="https://github.com/KYGnus/threadbox/archive/refs/heads/main.zip" class="btn btn-outline-success w-100">Download Source</a>
+                <a href="https://github.com/KYGnus/threadbox#-installation" class="btn btn-outline-dark w-100">Installation Guide</a>
+              </div>
+            </div>
+
+            <div class="portfolio-tech mt-4" data-aos="fade-up" data-aos-delay="300">
+              <h3>Technical Details</h3>
+              <div class="tech-tags">
+                <span class="badge bg-primary">Python</span>
+                <span class="badge bg-primary">Flask</span>
+                <span class="badge bg-primary">YARA</span>
+                <span class="badge bg-primary">ClamAV</span>
+                <span class="badge bg-primary">Maldet</span>
+                <span class="badge bg-primary">Docker</span>
+                <span class="badge bg-primary">SSE</span>
+                <span class="badge bg-primary">Multi-threading</span>
+                <span class="badge bg-primary">AI/ML</span>
+                <span class="badge bg-primary">Cross-platform</span>
+              </div>
+            </div>
+
+            <div class="portfolio-tech mt-4" data-aos="fade-up" data-aos-delay="350">
+              <h3>Supported Platforms</h3>
+              <ul class="list-unstyled">
+                <li><i class="bi bi-check-circle-fill text-success"></i> Ubuntu 18.04+ (x86_64, ARM)</li>
+                <li><i class="bi bi-check-circle-fill text-success"></i> Debian 10+ (x86_64, ARM)</li>
+                <li><i class="bi bi-check-circle-fill text-success"></i> CentOS 7+ (x86_64)</li>
+                <li><i class="bi bi-check-circle-fill text-success"></i> Fedora 32+ (x86_64)</li>
+                <li><i class="bi bi-check-circle-fill text-success"></i> Windows 10/11 (x86_64)</li>
+                <li><i class="bi bi-check-circle-fill text-success"></i> Windows Server 2016+ (x86_64)</li>
+              </ul>
+            </div>
+
+            <div class="portfolio-tech mt-4" data-aos="fade-up" data-aos-delay="400">
+              <h3>Contributors</h3>
+              <ul class="list-unstyled">
+                <li><a href="https://github.com/KooshaYeganeh"><i class="bi bi-github"></i> @KooshaYeganeh</a></li>
+                <li><a href="https://github.com/KYGnus"><i class="bi bi-github"></i> @KYGnus</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Details Section -->
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <h3 class="sitename">KYGnus</h3>
+      <p>Open Source Solutions &amp; IT Infrastructure Development</p>
+      <div class="social-links d-flex justify-content-center">
+        <a href="https://github.com/KYGnus" target="_blank"><i class="bi bi-github"></i></a>
+        <a href="https://t.me/KYGnus" target="_blank"><i class="bi bi-telegram"></i></a>
+        <a href="https://www.instagram.com/kygnus.co" target="_blank"><i class="bi bi-instagram"></i></a>
+        <a href="mailto:kygnus.co@proton.me"><i class="bi bi-envelope"></i></a>
+      </div>
+      <div class="container">
+        <div class="copyright">
+          <span>Copyright</span> <strong class="px-1 sitename">KYGnus</strong> <span>All Rights Reserved</span>
+        </div>
+        <div class="credits">
+          Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
