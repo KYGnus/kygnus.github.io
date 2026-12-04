@@ -1,68 +1,890 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KYGnus | Laptop Inventory</title><meta name="description" content="KYGnus laptop inventory and USD price list.">
-<style>
-:root{--bg:#080808;--surface:#101010;--border:#292929;--text:#f2f2f2;--muted:#9d9d9d;--red:#e53935;--green:#42c96b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,rgba(229,57,53,.09),transparent 30rem),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6}
-.container{width:min(1240px,calc(100% - 40px));margin:auto}a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--border);background:rgba(8,8,8,.9);backdrop-filter:blur(16px)}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:700}
-.logo{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:var(--red);font-weight:900}
-.brand-name{font-size:18px}.brand-sub{font-size:12px;color:var(--muted);font-weight:400}nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
-nav a:hover{color:var(--text)}.hero{padding:88px 0 62px;text-align:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid var(--border);border-radius:99px;color:var(--muted);font-size:13px;margin-bottom:22px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(66,201,107,.5)}
-h1{margin:0 auto;max-width:900px;font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.05em}h1 span{color:var(--red)}
-.hero p{max-width:760px;margin:22px auto 0;color:var(--muted);font-size:17px}section{padding:32px 0 64px}
-.section-header{margin-bottom:24px}.section-header h2{margin:0 0 7px;font-size:30px;letter-spacing:-.03em}.section-header p{margin:0;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}.stat{padding:20px 22px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
-.stat strong{display:block;font-size:25px}.stat span{font-size:13px;color:var(--muted)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
-.search{width:min(390px,100%);padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:14px;outline:none}
-.search:focus{border-color:#555}.count{color:var(--muted);font-size:13px}.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
-table{width:100%;min-width:1050px;border-collapse:collapse}th,td{padding:14px 15px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
-th{position:sticky;top:0;background:#151515;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}td{font-size:13px}
-tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(255,255,255,.025)}.num,.code{font-family:monospace;color:var(--muted)}.sub{font-size:12px;color:var(--muted);margin-top:2px}
-.price{font-weight:750;color:#fff;font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:3px 8px;border:1px solid rgba(66,201,107,.3);border-radius:99px;color:var(--green);font-size:11px}
+<html lang="en">
 
-.linux-offer{display:flex;justify-content:space-between;align-items:center;gap:28px;margin:26px 0 18px;padding:26px 28px;border:1px solid rgba(66,201,107,.32);border-radius:15px;background:linear-gradient(120deg,rgba(66,201,107,.09),rgba(255,255,255,.015))}
-.linux-copy{max-width:760px}.offer-kicker{color:var(--green);font-size:11px;font-weight:750;letter-spacing:.12em}
-.linux-copy h3{margin:7px 0;font-size:24px;letter-spacing:-.03em}.linux-copy p{margin:0;color:var(--muted);font-size:14px}
-.linux-copy ul{display:flex;flex-wrap:wrap;gap:8px 26px;margin:13px 0 0;padding-left:18px;color:#d8d8d8;font-size:13px}
-.offer-price{min-width:150px;text-align:center;padding:17px 20px;border:1px solid rgba(66,201,107,.28);border-radius:12px;background:rgba(0,0,0,.18)}
-.offer-price .plus,.offer-price span:last-child{display:block;color:var(--muted);font-size:12px}.offer-price strong{display:block;color:var(--green);font-size:34px;line-height:1.3}
-.note{margin-top:18px;padding:15px 17px;border-left:3px solid var(--red);border-radius:0 8px 8px 0;background:rgba(229,57,53,.06);color:#ccc;font-size:13px}
-footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{color:var(--text);font-weight:650}
-@media(max-width:800px){nav{display:none}.stats{grid-template-columns:1fr}.hero{padding:65px 0 42px}section{padding:25px 0 48px}.linux-offer{align-items:flex-start;flex-direction:column}.offer-price{width:100%}}
-@media(max-width:520px){.container{width:calc(100% - 24px)}h1{font-size:42px}.hero p{font-size:15px}.footer-inner{align-items:flex-start;flex-direction:column}}
-@media print{.linux-offer{break-inside:avoid;border-color:#aaa;background:#fff}.offer-price{background:#fff}.offer-price strong{color:#111}body{background:#fff;color:#111}header{position:static;background:#fff}nav,.search,.eyebrow{display:none}.hero{padding:25px 0}section{padding:15px 0}.table-wrap{overflow:visible}table{min-width:0}th,td{padding:7px 5px;font-size:8px;white-space:normal}.stat{padding:10px}.stat strong{font-size:16px}footer{padding:15px 0}}
-</style></head><body>
-<header><div class="container nav"><a href="#" class="brand"><div class="logo">K</div><div><div class="brand-name">KYGnus</div><div class="brand-sub">Laptop Inventory</div></div></a><nav><a href="#inventory">Inventory</a><a href="#linux-option">Linux Package</a><a href="#notes">Pricing Notes</a></nav></div></header>
-<main><section class="hero"><div class="container"><div class="eyebrow"><span class="dot"></span>KYGnus Laptop Stock List</div><h1>Refurbished laptops.<br><span>Ready for a new life.</span></h1><p>Current laptop inventory with specifications, stock codes and adjusted USD prices.</p></div></section>
-<section id="inventory"><div class="container"><div class="section-header"><h2>Available Inventory</h2><p>Browse the current stock list and search by model, specification or stock code.</p></div>
-<div class="stats"><div class="stat"><strong>30</strong><span>Listed laptops</span></div><div class="stat"><strong>USD</strong><span>Displayed pricing currency</span></div><div class="stat"><strong>+15,000,000 IRR</strong><span>Adjustment applied to every base price</span></div></div>
-<div class="toolbar"><input id="search" class="search" type="search" placeholder="Search model, CPU, code, storage..."><span class="count" id="count">30 items</span></div>
-<div class="table-wrap"><table id="inventory-table"><thead><tr><th>No.</th><th>Model / CPU</th><th>RAM</th><th>Storage</th><th>Graphics</th><th>Display</th><th>Condition</th><th>Stock Code</th><th>Price (USD)</th></tr></thead><tbody><tr data-search="lenovo chromebook intel n3350 4 32 gb integrated 11&quot; open box 382"><td class="num">01</td><td><strong>Lenovo Chromebook</strong><div class="sub">Intel N3350</div></td><td>4 GB</td><td>32 GB</td><td>Integrated</td><td>11&quot;</td><td><span class="tag">Open Box</span></td><td class="code">382</td><td class="price">$119.45</td></tr><tr data-search="lenovo x240 intel core i5-4200u 4 500 gb integrated 12&quot;  384"><td class="num">02</td><td><strong>Lenovo X240</strong><div class="sub">Intel Core i5-4200U</div></td><td>4 GB</td><td>500 GB</td><td>Integrated</td><td>12&quot;</td><td><span class="muted">—</span></td><td class="code">384</td><td class="price">$136.52</td></tr><tr data-search="hp slate 2 intel atom z670 2 32 gb integrated 9&quot; + pen open box 389"><td class="num">03</td><td><strong>HP Slate 2</strong><div class="sub">Intel Atom Z670</div></td><td>2 GB</td><td>32 GB</td><td>Integrated</td><td>9&quot; + Pen</td><td><span class="tag">Open Box</span></td><td class="code">389</td><td class="price">$143.34</td></tr><tr data-search="surface go intel celeron 4 64 gb integrated 10&quot;  427-429"><td class="num">04</td><td><strong>Surface Go</strong><div class="sub">Intel Celeron</div></td><td>4 GB</td><td>64 GB</td><td>Integrated</td><td>10&quot;</td><td><span class="muted">—</span></td><td class="code">427-429</td><td class="price">$150.17</td></tr><tr data-search="lenovo x1 carbon intel core i7-4600u 8 240 gb integrated 13&quot;  385"><td class="num">05</td><td><strong>Lenovo X1 Carbon</strong><div class="sub">Intel Core i7-4600U</div></td><td>8 GB</td><td>240 GB</td><td>Integrated</td><td>13&quot;</td><td><span class="muted">—</span></td><td class="code">385</td><td class="price">$153.58</td></tr><tr data-search="lenovo x250 intel core i5-5200u 8 500 gb hdd integrated 12&quot;  361-386"><td class="num">06</td><td><strong>Lenovo X250</strong><div class="sub">Intel Core i5-5200U</div></td><td>8 GB</td><td>500 GB HDD</td><td>Integrated</td><td>12&quot;</td><td><span class="muted">—</span></td><td class="code">361-386</td><td class="price">$163.82</td></tr><tr data-search="toshiba z30 intel core i7-5300u 4 128 gb integrated 14&quot;  62"><td class="num">07</td><td><strong>Toshiba Z30</strong><div class="sub">Intel Core i7-5300U</div></td><td>4 GB</td><td>128 GB</td><td>Integrated</td><td>14&quot;</td><td><span class="muted">—</span></td><td class="code">62</td><td class="price">$170.65</td></tr><tr data-search="lenovo x250 intel core i5-5300u 8 256 gb integrated 12&quot;  362"><td class="num">08</td><td><strong>Lenovo X250</strong><div class="sub">Intel Core i5-5300U</div></td><td>8 GB</td><td>256 GB</td><td>Integrated</td><td>12&quot;</td><td><span class="muted">—</span></td><td class="code">362</td><td class="price">$177.47</td></tr><tr data-search="lenovo x260 intel core i5-6300u 8 256 gb integrated 12&quot; open box 378"><td class="num">09</td><td><strong>Lenovo X260</strong><div class="sub">Intel Core i5-6300U</div></td><td>8 GB</td><td>256 GB</td><td>Integrated</td><td>12&quot;</td><td><span class="tag">Open Box</span></td><td class="code">378</td><td class="price">$180.89</td></tr><tr data-search="lenovo t450s intel core i5-5300u 12 180 gb integrated 14&quot;  377"><td class="num">10</td><td><strong>Lenovo T450s</strong><div class="sub">Intel Core i5-5300U</div></td><td>12 GB</td><td>180 GB</td><td>Integrated</td><td>14&quot;</td><td><span class="muted">—</span></td><td class="code">377</td><td class="price">$184.30</td></tr><tr data-search="asus r420s intel celeron 4 64 gb integrated 14&quot; open box 366"><td class="num">11</td><td><strong>ASUS R420S</strong><div class="sub">Intel Celeron</div></td><td>4 GB</td><td>64 GB</td><td>Integrated</td><td>14&quot;</td><td><span class="tag">Open Box</span></td><td class="code">366</td><td class="price">$187.71</td></tr><tr data-search="lenovo l460 intel core i5-6300u 8 512 gb integrated 14&quot; open box 376"><td class="num">12</td><td><strong>Lenovo L460</strong><div class="sub">Intel Core i5-6300U</div></td><td>8 GB</td><td>512 GB</td><td>Integrated</td><td>14&quot;</td><td><span class="tag">Open Box</span></td><td class="code">376</td><td class="price">$194.54</td></tr><tr data-search="hp 640 g4 intel core i5-8350u 8 256 gb integrated not specified  60"><td class="num">13</td><td><strong>HP 640 G4</strong><div class="sub">Intel Core i5-8350U</div></td><td>8 GB</td><td>256 GB</td><td>Integrated</td><td>Not specified</td><td><span class="muted">—</span></td><td class="code">60</td><td class="price">$194.54</td></tr><tr data-search="lenovo e14 intel core i3 10th gen 8 256 gb integrated not specified  311"><td class="num">14</td><td><strong>Lenovo E14</strong><div class="sub">Intel Core i3 10th Gen</div></td><td>8 GB</td><td>256 GB</td><td>Integrated</td><td>Not specified</td><td><span class="muted">—</span></td><td class="code">311</td><td class="price">$197.95</td></tr><tr data-search="acer spin 5 sp513 intel core i5 8th gen 8 256 gb integrated 14&quot; touch  321"><td class="num">15</td><td><strong>Acer Spin 5 SP513</strong><div class="sub">Intel Core i5 8th Gen</div></td><td>8 GB</td><td>256 GB</td><td>Integrated</td><td>14&quot; Touch</td><td><span class="muted">—</span></td><td class="code">321</td><td class="price">$204.78</td></tr><tr data-search="lenovo yoga 260 intel core i5-6200u 8 128 gb integrated 14&quot; touch 360° open box 379"><td class="num">16</td><td><strong>Lenovo Yoga 260</strong><div class="sub">Intel Core i5-6200U</div></td><td>8 GB</td><td>128 GB</td><td>Integrated</td><td>14&quot; Touch 360°</td><td><span class="tag">Open Box</span></td><td class="code">379</td><td class="price">$211.60</td></tr><tr data-search="lenovo x280 intel core i5-8350u 8 256 gb integrated 12&quot; open box 380"><td class="num">17</td><td><strong>Lenovo X280</strong><div class="sub">Intel Core i5-8350U</div></td><td>8 GB</td><td>256 GB</td><td>Integrated</td><td>12&quot;</td><td><span class="tag">Open Box</span></td><td class="code">380</td><td class="price">$215.02</td></tr><tr data-search="lenovo yoga 260 intel core i5-6300u 16 256 gb integrated 14&quot; touch 360° open box 367"><td class="num">18</td><td><strong>Lenovo Yoga 260</strong><div class="sub">Intel Core i5-6300U</div></td><td>16 GB</td><td>256 GB</td><td>Integrated</td><td>14&quot; Touch 360°</td><td><span class="tag">Open Box</span></td><td class="code">367</td><td class="price">$221.84</td></tr><tr data-search="lenovo 500s intel core i7-6500u 8 128 gb integrated 13.3&quot; white open box 387"><td class="num">19</td><td><strong>Lenovo 500s</strong><div class="sub">Intel Core i7-6500U</div></td><td>8 GB</td><td>128 GB</td><td>Integrated</td><td>13.3&quot; White</td><td><span class="tag">Open Box</span></td><td class="code">387</td><td class="price">$238.91</td></tr><tr data-search="lenovo a485 amd ryzen 5 2500u 8 256 gb 1 gb 14&quot; open box 369"><td class="num">20</td><td><strong>Lenovo A485</strong><div class="sub">AMD Ryzen 5 2500U</div></td><td>8 GB</td><td>256 GB</td><td>1 GB</td><td>14&quot;</td><td><span class="tag">Open Box</span></td><td class="code">369</td><td class="price">$249.15</td></tr><tr data-search="lenovo x1 carbon intel core i7-8550u 8 256 gb integrated 13&quot;  153"><td class="num">21</td><td><strong>Lenovo X1 Carbon</strong><div class="sub">Intel Core i7-8550U</div></td><td>8 GB</td><td>256 GB</td><td>Integrated</td><td>13&quot;</td><td><span class="muted">—</span></td><td class="code">153</td><td class="price">$252.56</td></tr><tr data-search="surface pro 7 intel core i5-1035g4 8 128 gb integrated 12&quot;  422-423"><td class="num">22</td><td><strong>Surface Pro 7</strong><div class="sub">Intel Core i5-1035G4</div></td><td>8 GB</td><td>128 GB</td><td>Integrated</td><td>12&quot;</td><td><span class="muted">—</span></td><td class="code">422-423</td><td class="price">$266.21</td></tr><tr data-search="hp zbook 14u g5 intel core i5 8th gen 16 512 gb integrated 14&quot; touch  325"><td class="num">23</td><td><strong>HP ZBook 14u G5</strong><div class="sub">Intel Core i5 8th Gen</div></td><td>16 GB</td><td>512 GB</td><td>Integrated</td><td>14&quot; Touch</td><td><span class="muted">—</span></td><td class="code">325</td><td class="price">$279.86</td></tr><tr data-search="surface pro 7 intel core i5-1035g4 8 256 gb integrated 12&quot;  159-217-404-421"><td class="num">24</td><td><strong>Surface Pro 7</strong><div class="sub">Intel Core i5-1035G4</div></td><td>8 GB</td><td>256 GB</td><td>Integrated</td><td>12&quot;</td><td><span class="muted">—</span></td><td class="code">159-217-404-421</td><td class="price">$286.69</td></tr><tr data-search="lenovo p51s intel core i7-7600u 16 512 gb ssd 2 gb not specified  120"><td class="num">25</td><td><strong>Lenovo P51s</strong><div class="sub">Intel Core i7-7600U</div></td><td>16 GB</td><td>512 GB SSD</td><td>2 GB</td><td>Not specified</td><td><span class="muted">—</span></td><td class="code">120</td><td class="price">$290.10</td></tr><tr data-search="surface pro 6 intel core i7-8650u 16 1 tb integrated 12&quot;  390"><td class="num">26</td><td><strong>Surface Pro 6</strong><div class="sub">Intel Core i7-8650U</div></td><td>16 GB</td><td>1 TB</td><td>Integrated</td><td>12&quot;</td><td><span class="muted">—</span></td><td class="code">390</td><td class="price">$307.17</td></tr><tr data-search="hp elite x2 intel core i7 8th gen 8 256 gb integrated not specified  242"><td class="num">27</td><td><strong>HP Elite x2</strong><div class="sub">Intel Core i7 8th Gen</div></td><td>8 GB</td><td>256 GB</td><td>Integrated</td><td>Not specified</td><td><span class="muted">—</span></td><td class="code">242</td><td class="price">$317.41</td></tr><tr data-search="lenovo x1 yoga intel core i7-8350u 16 512 gb integrated 14&quot; touch 360° + pen  414-415"><td class="num">28</td><td><strong>Lenovo X1 Yoga</strong><div class="sub">Intel Core i7-8350U</div></td><td>16 GB</td><td>512 GB</td><td>Integrated</td><td>14&quot; Touch 360° + Pen</td><td><span class="muted">—</span></td><td class="code">414-415</td><td class="price">$320.82</td></tr><tr data-search="surface laptop 4 intel core i7-1185g7 16 256 gb integrated 14&quot; touch  401"><td class="num">29</td><td><strong>Surface Laptop 4</strong><div class="sub">Intel Core i7-1185G7</div></td><td>16 GB</td><td>256 GB</td><td>Integrated</td><td>14&quot; Touch</td><td><span class="muted">—</span></td><td class="code">401</td><td class="price">$331.06</td></tr><tr data-search="surface book 2 intel core i7-8350u 16 512 gb 2 gb 14&quot;  437"><td class="num">30</td><td><strong>Surface Book 2</strong><div class="sub">Intel Core i7-8350U</div></td><td>16 GB</td><td>512 GB</td><td>2 GB</td><td>14&quot;</td><td><span class="muted">—</span></td><td class="code">437</td><td class="price">$341.30</td></tr></tbody></table></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KYGnus | Laptop Inventory</title>
+  <meta name="description" content="KYGnus laptop inventory and USD price list.">
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #101010;
+      --border: #292929;
+      --text: #f2f2f2;
+      --muted: #9d9d9d;
+      --red: #e53935;
+      --green: #42c96b;
+    }
 
-<div class="linux-offer" id="linux-option">
-  <div class="linux-copy">
-    <div class="offer-kicker">OPTIONAL KYGNUS SOFTWARE PACKAGE</div>
-    <h3>Get your laptop ready with Linux.</h3>
-    <p>Customers can optionally order a device with a Linux distribution installed and selected KYGnus software preconfigured.</p>
-    <ul>
-      <li>Linux installation and initial configuration</li>
-      <li>KYGnus software package included</li>
-      <li><strong>1 year of software support</strong></li>
-    </ul>
-  </div>
-  <div class="offer-price">
-    <span class="plus">Optional add-on</span>
-    <strong>+$50</strong>
-    <span>per device</span>
-  </div>
-</div>
-<div class="note" id="notes"><strong>Pricing method:</strong> Each supplied base price was increased by 15,000,000 IRR. The adjusted price was converted to USD using 293,000 IRR per USD. Formula: <strong>(Base Price + 15,000,000 IRR) ÷ 293,000</strong>. Prices are rounded to two decimal places. The optional Linux + KYGnus software package costs an additional $50 per device and includes 1 year of software support; it is not included in the listed laptop prices. “Open Box” is shown where specified in the source inventory.</div>
-</div></section></main>
-<footer><div class="container footer-inner"><div><div class="footer-brand">KYGnus</div><div>Koosha Yeganeh Gnu Linux Softwares</div></div><div>Laptop Inventory · USD Price List</div></div></footer>
-<script>
-const input=document.getElementById('search'),rows=[...document.querySelectorAll('#inventory-table tbody tr')],count=document.getElementById('count');
-input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;rows.forEach(row=>{const ok=row.dataset.search.includes(q);row.hidden=!ok;if(ok)n++});count.textContent=n+' of '+rows.length+' items'});
-</script></body></html>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 0%, rgba(229, 57, 53, .09), transparent 30rem), var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 8, 8, .9);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--red);
+      font-weight: 900;
+    }
+
+    .brand-name {
+      font-size: 18px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 88px 0 62px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(66, 201, 107, .5);
+    }
+
+    h1 {
+      margin: 0 auto;
+      max-width: 900px;
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -.05em;
+    }
+
+    h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    section {
+      padding: 32px 0 64px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 7px;
+      font-size: 30px;
+      letter-spacing: -.03em;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat {
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01));
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+    }
+
+    .stat span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search {
+      width: min(390px, 100%);
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: #555;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      min-width: 1050px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 14px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #151515;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    td {
+      font-size: 13px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .num, .code {
+      font-family: monospace;
+      color: var(--muted);
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .price {
+      font-weight: 750;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid rgba(66, 201, 107, .3);
+      border-radius: 99px;
+      color: var(--green);
+      font-size: 11px;
+    }
+
+    .linux-offer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      margin: 26px 0 18px;
+      padding: 26px 28px;
+      border: 1px solid rgba(66, 201, 107, .32);
+      border-radius: 15px;
+      background: linear-gradient(120deg, rgba(66, 201, 107, .09), rgba(255, 255, 255, .015));
+    }
+
+    .linux-copy {
+      max-width: 760px;
+    }
+
+    .offer-kicker {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+
+    .linux-copy h3 {
+      margin: 7px 0;
+      font-size: 24px;
+      letter-spacing: -.03em;
+    }
+
+    .linux-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .linux-copy ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 26px;
+      margin: 13px 0 0;
+      padding-left: 18px;
+      color: #d8d8d8;
+      font-size: 13px;
+    }
+
+    .offer-price {
+      min-width: 150px;
+      text-align: center;
+      padding: 17px 20px;
+      border: 1px solid rgba(66, 201, 107, .28);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, .18);
+    }
+
+    .offer-price .plus,
+    .offer-price span:last-child {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .offer-price strong {
+      display: block;
+      color: var(--green);
+      font-size: 34px;
+      line-height: 1.3;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 15px 17px;
+      border-left: 3px solid var(--red);
+      border-radius: 0 8px 8px 0;
+      background: rgba(229, 57, 53, .06);
+      color: #ccc;
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .stats { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0 42px; }
+      section { padding: 25px 0 48px; }
+      .linux-offer { align-items: flex-start; flex-direction: column; }
+      .offer-price { width: 100%; }
+    }
+
+    @media (max-width: 520px) {
+      .container { width: calc(100% - 24px); }
+      h1 { font-size: 42px; }
+      .hero p { font-size: 15px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media print {
+      .linux-offer { break-inside: avoid; border-color: #aaa; background: #fff; }
+      .offer-price { background: #fff; }
+      .offer-price strong { color: #111; }
+      body { background: #fff; color: #111; }
+      header { position: static; background: #fff; }
+      nav, .search, .eyebrow { display: none; }
+      .hero { padding: 25px 0; }
+      section { padding: 15px 0; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; }
+      th, td { padding: 7px 5px; font-size: 8px; white-space: normal; }
+      .stat { padding: 10px; }
+      .stat strong { font-size: 16px; }
+      footer { padding: 15px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="logo">K</div>
+        <div>
+          <div class="brand-name">KYGnus</div>
+          <div class="brand-sub">Laptop Inventory</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#inventory">Inventory</a>
+        <a href="#linux-option">Linux Package</a>
+        <a href="#notes">Pricing Notes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          KYGnus Laptop Stock List
+        </div>
+        <h1>
+          Refurbished laptops.<br>
+          <span>Ready for a new life.</span>
+        </h1>
+        <p>Current laptop inventory with specifications, stock codes and adjusted USD prices.</p>
+      </div>
+    </section>
+
+    <!-- ============ INVENTORY ============ -->
+    <section id="inventory">
+      <div class="container">
+
+        <div class="section-header">
+          <h2>Available Inventory</h2>
+          <p>Browse the current stock list and search by model, specification or stock code.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+          <div class="stat">
+            <strong>30</strong>
+            <span>Listed laptops</span>
+          </div>
+          <div class="stat">
+            <strong>USD</strong>
+            <span>Displayed pricing currency</span>
+          </div>
+          <div class="stat">
+            <strong>+50$</strong>
+            <span>Adjustment applied to Linux Price</span>
+          </div>
+        </div>
+
+        <!-- Search Toolbar -->
+        <div class="toolbar">
+          <input id="search" class="search" type="search" placeholder="Search model, CPU, code, storage...">
+          <span class="count" id="count">30 items</span>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="table-wrap">
+          <table id="inventory-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Model / CPU</th>
+                <th>RAM</th>
+                <th>Storage</th>
+                <th>Graphics</th>
+                <th>Display</th>
+                <th>Condition</th>
+                <th>Stock Code</th>
+                <th>Price (USD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-search="lenovo chromebook intel n3350 4 32 gb integrated 11&quot; open box 382">
+                <td class="num">01</td>
+                <td><strong>Lenovo Chromebook</strong><div class="sub">Intel N3350</div></td>
+                <td>4 GB</td>
+                <td>32 GB</td>
+                <td>Integrated</td>
+                <td>11&quot;</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">382</td>
+                <td class="price">$100</td>
+              </tr>
+              <tr data-search="lenovo x240 intel core i5-4200u 4 500 gb integrated 12&quot;  384">
+                <td class="num">02</td>
+                <td><strong>Lenovo X240</strong><div class="sub">Intel Core i5-4200U</div></td>
+                <td>4 GB</td>
+                <td>500 GB</td>
+                <td>Integrated</td>
+                <td>12&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">384</td>
+                <td class="price">$139.52</td>
+              </tr>
+              <tr data-search="hp slate 2 intel atom z670 2 32 gb integrated 9&quot; + pen open box 389">
+                <td class="num">03</td>
+                <td><strong>HP Slate 2</strong><div class="sub">Intel Atom Z670</div></td>
+                <td>2 GB</td>
+                <td>32 GB</td>
+                <td>Integrated</td>
+                <td>9&quot; + Pen</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">389</td>
+                <td class="price">$148.34</td>
+              </tr>
+              <tr data-search="surface go intel celeron 4 64 gb integrated 10&quot;  427-429">
+                <td class="num">04</td>
+                <td><strong>Surface Go</strong><div class="sub">Intel Celeron</div></td>
+                <td>4 GB</td>
+                <td>64 GB</td>
+                <td>Integrated</td>
+                <td>10&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">427-429</td>
+                <td class="price">$155.17</td>
+              </tr>
+              <tr data-search="lenovo x1 carbon intel core i7-4600u 8 240 gb integrated 13&quot;  385">
+                <td class="num">05</td>
+                <td><strong>Lenovo X1 Carbon</strong><div class="sub">Intel Core i7-4600U</div></td>
+                <td>8 GB</td>
+                <td>240 GB</td>
+                <td>Integrated</td>
+                <td>13&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">385</td>
+                <td class="price">$158.58</td>
+              </tr>
+              <tr data-search="lenovo x250 intel core i5-5200u 8 500 gb hdd integrated 12&quot;  361-386">
+                <td class="num">06</td>
+                <td><strong>Lenovo X250</strong><div class="sub">Intel Core i5-5200U</div></td>
+                <td>8 GB</td>
+                <td>500 GB HDD</td>
+                <td>Integrated</td>
+                <td>12&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">361-386</td>
+                <td class="price">$169.82</td>
+              </tr>
+              <tr data-search="toshiba z30 intel core i7-5300u 4 128 gb integrated 14&quot;  62">
+                <td class="num">07</td>
+                <td><strong>Toshiba Z30</strong><div class="sub">Intel Core i7-5300U</div></td>
+                <td>4 GB</td>
+                <td>128 GB</td>
+                <td>Integrated</td>
+                <td>14&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">62</td>
+                <td class="price">$177.65</td>
+              </tr>
+              <tr data-search="lenovo x250 intel core i5-5300u 8 256 gb integrated 12&quot;  362">
+                <td class="num">08</td>
+                <td><strong>Lenovo X250</strong><div class="sub">Intel Core i5-5300U</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>12&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">362</td>
+                <td class="price">$183.47</td>
+              </tr>
+              <tr data-search="lenovo x260 intel core i5-6300u 8 256 gb integrated 12&quot; open box 378">
+                <td class="num">09</td>
+                <td><strong>Lenovo X260</strong><div class="sub">Intel Core i5-6300U</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>12&quot;</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">378</td>
+                <td class="price">$188.89</td>
+              </tr>
+              <tr data-search="lenovo t450s intel core i5-5300u 12 180 gb integrated 14&quot;  377">
+                <td class="num">10</td>
+                <td><strong>Lenovo T450s</strong><div class="sub">Intel Core i5-5300U</div></td>
+                <td>12 GB</td>
+                <td>180 GB</td>
+                <td>Integrated</td>
+                <td>14&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">377</td>
+                <td class="price">$193.30</td>
+              </tr>
+              <tr data-search="asus r420s intel celeron 4 64 gb integrated 14&quot; open box 366">
+                <td class="num">11</td>
+                <td><strong>ASUS R420S</strong><div class="sub">Intel Celeron</div></td>
+                <td>4 GB</td>
+                <td>64 GB</td>
+                <td>Integrated</td>
+                <td>14&quot;</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">366</td>
+                <td class="price">$195.71</td>
+              </tr>
+              <tr data-search="lenovo l460 intel core i5-6300u 8 512 gb integrated 14&quot; open box 376">
+                <td class="num">12</td>
+                <td><strong>Lenovo L460</strong><div class="sub">Intel Core i5-6300U</div></td>
+                <td>8 GB</td>
+                <td>512 GB</td>
+                <td>Integrated</td>
+                <td>14&quot;</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">376</td>
+                <td class="price">$205.54</td>
+              </tr>
+              <tr data-search="hp 640 g4 intel core i5-8350u 8 256 gb integrated not specified  60">
+                <td class="num">13</td>
+                <td><strong>HP 640 G4</strong><div class="sub">Intel Core i5-8350U</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>Not specified</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">60</td>
+                <td class="price">$205.54</td>
+              </tr>
+              <tr data-search="lenovo e14 intel core i3 10th gen 8 256 gb integrated not specified  311">
+                <td class="num">14</td>
+                <td><strong>Lenovo E14</strong><div class="sub">Intel Core i3 10th Gen</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>Not specified</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">311</td>
+                <td class="price">$207.95</td>
+              </tr>
+              <tr data-search="acer spin 5 sp513 intel core i5 8th gen 8 256 gb integrated 14&quot; touch  321">
+                <td class="num">15</td>
+                <td><strong>Acer Spin 5 SP513</strong><div class="sub">Intel Core i5 8th Gen</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>14&quot; Touch</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">321</td>
+                <td class="price">$211.78</td>
+              </tr>
+              <tr data-search="lenovo yoga 260 intel core i5-6200u 8 128 gb integrated 14&quot; touch 360° open box 379">
+                <td class="num">16</td>
+                <td><strong>Lenovo Yoga 260</strong><div class="sub">Intel Core i5-6200U</div></td>
+                <td>8 GB</td>
+                <td>128 GB</td>
+                <td>Integrated</td>
+                <td>14&quot; Touch 360°</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">379</td>
+                <td class="price">$219.60</td>
+              </tr>
+              <tr data-search="lenovo x280 intel core i5-8350u 8 256 gb integrated 12&quot; open box 380">
+                <td class="num">17</td>
+                <td><strong>Lenovo X280</strong><div class="sub">Intel Core i5-8350U</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>12&quot;</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">380</td>
+                <td class="price">$222.02</td>
+              </tr>
+              <tr data-search="lenovo yoga 260 intel core i5-6300u 16 256 gb integrated 14&quot; touch 360° open box 367">
+                <td class="num">18</td>
+                <td><strong>Lenovo Yoga 260</strong><div class="sub">Intel Core i5-6300U</div></td>
+                <td>16 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>14&quot; Touch 360°</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">367</td>
+                <td class="price">$229.84</td>
+              </tr>
+              <tr data-search="lenovo 500s intel core i7-6500u 8 128 gb integrated 13.3&quot; white open box 387">
+                <td class="num">19</td>
+                <td><strong>Lenovo 500s</strong><div class="sub">Intel Core i7-6500U</div></td>
+                <td>8 GB</td>
+                <td>128 GB</td>
+                <td>Integrated</td>
+                <td>13.3&quot; White</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">387</td>
+                <td class="price">$248.91</td>
+              </tr>
+              <tr data-search="lenovo a485 amd ryzen 5 2500u 8 256 gb 1 gb 14&quot; open box 369">
+                <td class="num">20</td>
+                <td><strong>Lenovo A485</strong><div class="sub">AMD Ryzen 5 2500U</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>1 GB</td>
+                <td>14&quot;</td>
+                <td><span class="tag">Open Box</span></td>
+                <td class="code">369</td>
+                <td class="price">$256.15</td>
+              </tr>
+              <tr data-search="lenovo x1 carbon intel core i7-8550u 8 256 gb integrated 13&quot;  153">
+                <td class="num">21</td>
+                <td><strong>Lenovo X1 Carbon</strong><div class="sub">Intel Core i7-8550U</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>13&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">153</td>
+                <td class="price">$260.56</td>
+              </tr>
+              <tr data-search="surface pro 7 intel core i5-1035g4 8 128 gb integrated 12&quot;  422-423">
+                <td class="num">22</td>
+                <td><strong>Surface Pro 7</strong><div class="sub">Intel Core i5-1035G4</div></td>
+                <td>8 GB</td>
+                <td>128 GB</td>
+                <td>Integrated</td>
+                <td>12&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">422-423</td>
+                <td class="price">$272.21</td>
+              </tr>
+              <tr data-search="hp zbook 14u g5 intel core i5 8th gen 16 512 gb integrated 14&quot; touch  325">
+                <td class="num">23</td>
+                <td><strong>HP ZBook 14u G5</strong><div class="sub">Intel Core i5 8th Gen</div></td>
+                <td>16 GB</td>
+                <td>512 GB</td>
+                <td>Integrated</td>
+                <td>14&quot; Touch</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">325</td>
+                <td class="price">$285.86</td>
+              </tr>
+              <tr data-search="surface pro 7 intel core i5-1035g4 8 256 gb integrated 12&quot;  159-217-404-421">
+                <td class="num">24</td>
+                <td><strong>Surface Pro 7</strong><div class="sub">Intel Core i5-1035G4</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>12&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">159-217-404-421</td>
+                <td class="price">$295.69</td>
+              </tr>
+              <tr data-search="lenovo p51s intel core i7-7600u 16 512 gb ssd 2 gb not specified  120">
+                <td class="num">25</td>
+                <td><strong>Lenovo P51s</strong><div class="sub">Intel Core i7-7600U</div></td>
+                <td>16 GB</td>
+                <td>512 GB SSD</td>
+                <td>2 GB</td>
+                <td>Not specified</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">120</td>
+                <td class="price">$298.10</td>
+              </tr>
+              <tr data-search="surface pro 6 intel core i7-8650u 16 1 tb integrated 12&quot;  390">
+                <td class="num">26</td>
+                <td><strong>Surface Pro 6</strong><div class="sub">Intel Core i7-8650U</div></td>
+                <td>16 GB</td>
+                <td>1 TB</td>
+                <td>Integrated</td>
+                <td>12&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">390</td>
+                <td class="price">$317.17</td>
+              </tr>
+              <tr data-search="hp elite x2 intel core i7 8th gen 8 256 gb integrated not specified  242">
+                <td class="num">27</td>
+                <td><strong>HP Elite x2</strong><div class="sub">Intel Core i7 8th Gen</div></td>
+                <td>8 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>Not specified</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">242</td>
+                <td class="price">$327.41</td>
+              </tr>
+              <tr data-search="lenovo x1 yoga intel core i7-8350u 16 512 gb integrated 14&quot; touch 360° + pen  414-415">
+                <td class="num">28</td>
+                <td><strong>Lenovo X1 Yoga</strong><div class="sub">Intel Core i7-8350U</div></td>
+                <td>16 GB</td>
+                <td>512 GB</td>
+                <td>Integrated</td>
+                <td>14&quot; Touch 360° + Pen</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">414-415</td>
+                <td class="price">$329.82</td>
+              </tr>
+              <tr data-search="surface laptop 4 intel core i7-1185g7 16 256 gb integrated 14&quot; touch  401">
+                <td class="num">29</td>
+                <td><strong>Surface Laptop 4</strong><div class="sub">Intel Core i7-1185G7</div></td>
+                <td>16 GB</td>
+                <td>256 GB</td>
+                <td>Integrated</td>
+                <td>14&quot; Touch</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">401</td>
+                <td class="price">$340.06</td>
+              </tr>
+              <tr data-search="surface book 2 intel core i7-8350u 16 512 gb 2 gb 14&quot;  437">
+                <td class="num">30</td>
+                <td><strong>Surface Book 2</strong><div class="sub">Intel Core i7-8350U</div></td>
+                <td>16 GB</td>
+                <td>512 GB</td>
+                <td>2 GB</td>
+                <td>14&quot;</td>
+                <td><span class="muted">—</span></td>
+                <td class="code">437</td>
+                <td class="price">$350.30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ============ LINUX OFFER ============ -->
+        <div class="linux-offer" id="linux-option">
+          <div class="linux-copy">
+            <div class="offer-kicker">OPTIONAL KYGNUS SOFTWARE PACKAGE</div>
+            <h3>Get your laptop ready with Linux.</h3>
+            <p>Customers can optionally order a device with a Linux distribution installed and selected KYGnus software preconfigured.</p>
+            <ul>
+              <li>Linux installation and initial configuration</li>
+              <li>KYGnus software package included</li>
+              <li><strong>1 year of software support</strong></li>
+            </ul>
+          </div>
+          <div class="offer-price">
+            <span class="plus">Optional add-on</span>
+            <strong>+$50</strong>
+            <span>per device</span>
+          </div>
+        </div>
+
+        <!-- ============ PRICING NOTES ============ -->
+        <div class="note" id="notes">
+          <strong>Pricing method:</strong> Each supplied base price was increased by 15,000,000 IRR. The adjusted price was converted to USD using 293,000 IRR per USD. Formula: <strong>(Base Price + 15,000,000 IRR) ÷ 293,000</strong>. Prices are rounded to two decimal places. The optional Linux + KYGnus software package costs an additional $50 per device and includes 1 year of software support; it is not included in the listed laptop prices. “Open Box” is shown where specified in the source inventory.
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">KYGnus</div>
+        <div>Koosha Yeganeh Gnu Linux Softwares</div>
+      </div>
+      <div>Laptop Inventory · USD Price List</div>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPT ============ -->
+  <script>
+    const input = document.getElementById('search');
+    const rows = [...document.querySelectorAll('#inventory-table tbody tr')];
+    const count = document.getElementById('count');
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let n = 0;
+      rows.forEach(row => {
+        const ok = row.dataset.search.includes(q);
+        row.hidden = !ok;
+        if (ok) n++;
+      });
+      count.textContent = n + ' of ' + rows.length + ' items';
+    });
+  </script>
+
+</body>
+</html>
