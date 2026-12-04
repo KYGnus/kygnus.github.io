@@ -1,0 +1,190 @@
+
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# ==========================================
+# KYGnus Website + ISO GitHub Release Uploader
+# ==========================================
+
+ISO="ISO/KYGnusOS-1.0.0.iso"
+TAG="v1.0.0"
+RELEASE_TITLE="KYGnusOS 1.0.0"
+BRANCH="main"
+CHUNK_SIZE="1900M"
+
+# Locate repository root
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+echo "=========================================="
+echo "       KYGnus ISO Deployment"
+echo "=========================================="
+
+# Check dependencies
+for cmd in git gh split sha256sum; do
+    command -v "$cmd" >/dev/null || {
+        echo "ERROR: Missing dependency: $cmd"
+        exit 1
+    }
+done
+
+# Check GitHub authentication
+gh auth status >/dev/null 2>&1 || {
+    echo "ERROR: Authenticate first using: gh auth login"
+    exit 1
+}
+
+# Detect GitHub repository
+REPO="$(gh repo view --json nameWithOwner --jq '.nameWithOwner')"
+
+echo "Repository: $REPO"
+echo "Branch: $BRANCH"
+echo "ISO: $ISO"
+
+# Verify ISO
+if [[ ! -f "$ISO" ]]; then
+    echo "ERROR: ISO file not found: $ISO"
+    exit 1
+fi
+
+ISO_SIZE=$(du -h "$ISO" | awk '{print $1}')
+echo "ISO size: $ISO_SIZE"
+
+# Verify branch
+CURRENT_BRANCH="$(git branch --show-current)"
+
+if [[ "$CURRENT_BRANCH" != "$BRANCH" ]]; then
+    echo "ERROR: Switch to $BRANCH before running this script."
+    exit 1
+fi
+
+# ==========================================
+# Step 1: Exclude ISO from Git repository
+# ==========================================
+
+echo
+echo "[1/6] Configuring Git exclusions..."
+
+touch .gitignore
+
+if ! grep -Fxq '/ISO/*.iso' .gitignore; then
+    echo '/ISO/*.iso' >> .gitignore
+fi
+
+# Remove ISO from Git tracking if previously added
+git rm --cached --ignore-unmatch "$ISO" >/dev/null 2>&1 || true
+
+# ==========================================
+# Step 2: Commit and push website
+# ==========================================
+
+echo
+echo "[2/6] Preparing website changes..."
+
+git add -A
+
+if ! git diff --cached --quiet; then
+    git commit -m "Update KYGnus website and ISO download information"
+else
+    echo "No website changes to commit."
+fi
+
+echo
+echo "Pushing website to GitHub..."
+
+git push origin "$BRANCH"
+
+# ==========================================
+# Step 3: Prepare ISO chunks
+# ==========================================
+
+echo
+echo "[3/6] Splitting ISO into 1900 MiB parts..."
+
+WORKDIR="$(mktemp -d)"
+trap 'rm -rf "$WORKDIR"' EXIT
+
+split -b "$CHUNK_SIZE" \
+    "$ISO" \
+    "$WORKDIR/KYGnusOS-1.0.0.iso.part-"
+
+# ==========================================
+# Step 4: Generate checksum
+# ==========================================
+
+echo
+echo "[4/6] Generating SHA256 checksum..."
+
+(
+    cd "$ROOT"
+    sha256sum "$ISO"
+) > "$WORKDIR/SHA256SUMS"
+
+# ==========================================
+# Step 5: Create or update GitHub Release
+# ==========================================
+
+echo
+echo "[5/6] Uploading ISO parts to GitHub..."
+
+shopt -s nullglob
+PARTS=("$WORKDIR"/KYGnusOS-1.0.0.iso.part-*)
+
+if (( ${#PARTS[@]} == 0 )); then
+    echo "ERROR: No ISO parts generated."
+    exit 1
+fi
+
+if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+
+    echo "Existing release found. Updating assets..."
+
+    gh release upload "$TAG" \
+        "${PARTS[@]}" \
+        "$WORKDIR/SHA256SUMS" \
+        --repo "$REPO" \
+        --clobber
+
+else
+
+    echo "Creating new release..."
+
+    gh release create "$TAG" \
+        "${PARTS[@]}" \
+        "$WORKDIR/SHA256SUMS" \
+        --repo "$REPO" \
+        --title "$RELEASE_TITLE" \
+        --notes "KYGnusOS 1.0.0 ISO distribution.
+
+Download all ISO parts and SHA256SUMS.
+Reconstruct the original ISO by concatenating the parts in alphabetical order.
+Verify the result using SHA256SUMS."
+
+fi
+
+# ==========================================
+# Step 6: Deployment summary
+# ==========================================
+
+echo
+echo "[6/6] Deployment completed!"
+
+echo
+echo "=========================================="
+echo "             KYGnus Deployment"
+echo "=========================================="
+
+echo "Website:"
+echo "https://kygnus.github.io/"
+
+echo
+echo "GitHub Release:"
+echo "https://github.com/$REPO/releases/tag/$TAG"
+
+echo
+echo "ISO parts uploaded: ${#PARTS[@]}"
+echo "Original ISO: $ISO_SIZE"
+
+echo
+echo "=========================================="
+
