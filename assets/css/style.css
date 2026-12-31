@@ -45,3 +45,61 @@
 .os-feature h3{font-size:30px;margin:0 0 12px}
 .os-feature p:not(.section-kicker){color:#b7c8d4}
 @media(max-width:850px){.os-feature{grid-template-columns:1fr;gap:24px;padding:18px}}
+
+/* ---- KYGnusOS download + checksum ---- */
+.os-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  margin-top:18px;
+}
+.sha-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border:1px solid rgba(0,0,0,.14);
+  border-radius:10px;
+  background:#fff;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+  max-width:100%;
+  transition:border-color .15s, background .15s;
+}
+.sha-chip:hover,
+.sha-chip:focus-visible{
+  border-color:#10243a;
+  background:#f4f7fb;
+  outline:none;
+}
+.sha-label{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:#5b6b7f;
+}
+.sha-value{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:12px;
+  line-height:1.4;
+  color:#10243a;
+  overflow-wrap:anywhere;
+  word-break:break-all;
+  max-width:22rem;
+}
+.sha-copy{
+  font-size:14px;
+  color:#5b6b7f;
+  flex:0 0 auto;
+}
+.sha-chip.copied .sha-copy{ color:#2e7d32; }
+.sha-chip.copied{ border-color:#2e7d32; }
+
+@media (max-width:520px){
+  .os-actions{ align-items:stretch; }
+  .sha-chip{ width:100%; }
+  .sha-value{ font-size:11px; max-width:100%; }
+}
